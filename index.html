@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anh nhớ em ❤️</title>
+    <link
+      rel="icon"
+      href="https://cdn-icons-png.flaticon.com/512/210/210545.png"
+      type="image/png"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffc0cb;
+        font-family: "Arial", sans-serif;
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #btn-click {
+        padding: 15px 30px;
+        font-size: 20px;
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        transition: transform 0.2s;
+        z-index: 1000;
+      }
+
+      #btn-click:hover {
+        transform: scale(1.1);
+      }
+
+      .popup-window {
+        position: absolute;
+        width: 300px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        animation: popUp 0.3s ease-out;
+        border: 2px solid #ffb7c5;
+      }
+
+      .window-header {
+        background-color: #ffdde2;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .red {
+        background-color: #ff5f56;
+      }
+      .yellow {
+        background-color: #ffbd2e;
+      }
+      .green {
+        background-color: #27c93f;
+      }
+
+      .window-content {
+        padding: 30px 20px;
+        text-align: center;
+        color: #ff69b4;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      @keyframes popUp {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="btn-click">Click vào đây đi nè 🥺</button>
+
+    <audio id="bg-music" src="nhoem.mp3" loop></audio>
+
+    <script>
+      const btn = document.getElementById("btn-click");
+      const music = document.getElementById("bg-music"); // Lấy thẻ audio
+
+      const messages = [
+        "Anh nhớ em ❤️",
+        "Miss you so much!",
+        "Yêu em nhấttt",
+        "❤️Linh heo chân ngắn",
+        "Cho anh cái ôm đi 🤗",
+        "Anh nhớ em",
+      ];
+
+      btn.addEventListener("click", function () {
+        //phat nhac
+        music.play().catch((error) => {
+          console.log(
+            "Không thể phát nhạc tự động do lỗi trình duyệt: ",
+            error
+          );
+        });
+
+        // ản nút
+        btn.style.display = "none";
+
+        // spam cửa sổ
+        setInterval(createWindow, 300);
+        createWindow();
+      });
+
+      function createWindow() {
+        const win = document.createElement("div");
+        win.classList.add("popup-window");
+
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+
+        win.innerHTML = `
+                <div class="window-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div class="window-content">
+                    ${randomMsg}
+                </div>
+            `;
+
+        const x = Math.random() * (window.innerWidth - 320);
+        const y = Math.random() * (window.innerHeight - 200);
+
+        win.style.left = x + "px";
+        win.style.top = y + "px";
+
+        document.body.appendChild(win);
+
+        // Xóa bớt
+        const allWindows = document.querySelectorAll(".popup-window");
+        if (allWindows.length > 50) {
+          allWindows[0].remove();
+        }
+      }
+    </script>
+  </body>
+</html>
